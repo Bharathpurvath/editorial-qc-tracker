@@ -13,7 +13,7 @@ How this file is organised:
     6. top three      - the fix list with hours saved
     7. footnotes      - every formula, written out
 
-The SQL is not in this file. It lives in sql/queries/ as six small files, so each
+The SQL is not in this file. It lives in sql/queries/ as seven small files, so each
 number can be read, checked and changed on its own.
 """
 
