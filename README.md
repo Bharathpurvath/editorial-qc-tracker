@@ -8,7 +8,7 @@ Kept in a spreadsheet, that log answers nothing. This turns it into the three qu
 QC lead is actually asked on a Monday: **what is going wrong, what does it cost, and what
 do we fix first.**
 
-**Live dashboard:** _link goes here_
+**Live dashboard:** https://editorial-qc-tracker.streamlit.app
 
 > **The data is simulated.** Every job, page count, editor, client and hour in this repo
 > was invented by `scripts/generate_logs.py`. Nothing comes from a real employer, client or
