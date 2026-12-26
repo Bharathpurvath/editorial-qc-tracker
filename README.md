@@ -115,21 +115,35 @@ type". It is not measured.
 
 ## Cleaning rules and what each one changed
 
-`scripts/clean_load.py` prints this table every time it runs. Last run:
+`scripts/clean_load.py` counts what each rule changed and prints those counts when it runs.
+The table below is its last run, with the date-format, whitespace and error-type counts
+read the same way off `data/raw_jobs.csv`:
 
 | rule | rows affected |
 |---|---|
 | Rows read from the export | 7,194 |
 | Duplicate rows dropped (the export contains rows twice) | 137 |
-| Rows with no error kept as jobs (these are the jobs that passed) | 1,718 |
-| Errors with a blank severity dropped (cannot be weighted) | 32 |
-| Error types that matched no known category | 0 |
+| **Rows left to clean** | **7,057** |
+| Rows with a date in one of the other two formats (`04/03/2026`, `4-Mar-2026`), parsed back | 4,658 |
 | Rows with an unreadable date dropped | 0 |
 | Rows where the finish date came before the start date, swapped back | 8 |
+| Editor names with trailing spaces trimmed | 663 |
+| Error types with stray capitals or extra spaces normalised (30 spellings of 10 categories) | 517 |
+| Error types that matched no known category | 0 |
+| Rows with no error kept as jobs (these are the jobs that passed) | 1,718 |
+| Errors with a blank severity dropped (cannot be weighted) | 32 |
 | Blank client codes labelled `CLT-UNKNOWN` | 25 |
 | Blank rework counts filled with 0 | 259 |
+| Rows with a blank page count, dropped or filled | 0 |
+| Rework-hour values stored as text, parsed back to numbers | 0 |
 | **Jobs loaded** | **3,601** |
 | **Error rows loaded** | **5,307** |
+
+The rows add up: 7,057 left to clean, less the 1,718 rows that carried no error and the
+32 errors with no severity, leaves 5,307 error rows spread across 3,601 jobs. The last two
+checks came back empty and are listed anyway, so the log shows they were checked rather
+than skipped: no row in this export is missing a page count, and no rework-hours value
+arrived as text.
 
 ## Assumptions and limits
 
@@ -145,6 +159,11 @@ type". It is not measured.
 - **Open jobs have no turnaround** until they close, so they are left out of median and p90.
 - **Small types are excluded from the "what is rising" list** (fewer than 150 errors in the
   window), because a type with 60 errors can double on noise alone.
+- **The editor comparison is unadjusted.** Each editor's job count is shown next to their
+  lateness, and it matters: an editor carrying a few dozen jobs in the window is a small
+  sample, so read their rate as indicative until they have enough work behind it to
+  separate them. No adjustment has been made for the mix of job types or clients an editor
+  handles, so an editor carrying harder work can look slower than they are.
 
 ## Patterns planted in the simulated data
 
