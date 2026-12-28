@@ -134,7 +134,8 @@ minimum count are there.
 **Q (if asked to change something live):** "Add a filter for one client." Say: the queries
 already take a `:client` parameter and every one of them has the same line,
 `(:client = 'ALL' OR client_code = :client)`. Adding another filter is copying that line with
-a new parameter. See `CHANGES.md`.
+a new parameter, and the same pattern covers the other changes an interviewer tends to ask
+for: a shorter date window, a `HAVING` on small error types, a different ranking, a new KPI.
 
 ---
 
